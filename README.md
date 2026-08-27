@@ -1,4 +1,3 @@
-# Understanding OpenGL
+# Samustorm OpenGL
 
-A small renderer created for educational purposes, which uses OpenGL to render a simple 3D object. This project was developed
-to begin familiarizing myself with the concepts of computer graphics.
+A basic 3D renderer developed in C++ and OpenGL for managing and displaying three-dimensional objects. The project implements the standard graphics pipeline and illustrates the fundamental concepts of computer graphics.
