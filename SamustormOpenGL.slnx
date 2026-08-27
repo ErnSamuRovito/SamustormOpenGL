@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="SamustormOpenGL/SamustormOpenGL.vcxproj" Id="3f0c47b5-25c6-41ea-a5de-d3be274f80ac" />
+</Solution>
