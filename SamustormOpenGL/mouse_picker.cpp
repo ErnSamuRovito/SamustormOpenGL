@@ -1,6 +1,5 @@
 #include "mouse_picker.h"
 #include "raycast.h"
-
 #include "model.h"
 
 #include <limits>
@@ -31,16 +30,16 @@ bool MousePicker::pick(
 
     // Screen picking is just a ray built from the mouse cursor;
     // the actual intersection work lives in the ray-based overload.
-    Ray worldRay = Raycast::FromScreen(
-        viewMatrix, projectionMatrix, mouseX, mouseY, screenWidth, screenHeight);
+    Ray worldRay = Raycast::FromScreen(viewMatrix, projectionMatrix, mouseX, mouseY, screenWidth, screenHeight);
 
     return pick(model, modelMatrix, worldRay);
 }
 
-bool MousePicker::pick(
+bool MousePicker::pick (
     const Model& model,
     const glm::mat4& modelMatrix,
-    const Ray& worldRay)
+    const Ray& worldRay
+)
 {
     clear();
 

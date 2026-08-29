@@ -12,7 +12,7 @@ class MousePicker
 public:
     MousePicker();
 
-    bool pick(
+    bool pick (
         const Model& model,
         const glm::mat4& modelMatrix,
         const glm::mat4& viewMatrix,

@@ -19,6 +19,12 @@
     <Filter Include="Header Files\imgui">
       <UniqueIdentifier>{b7bc957f-7fd8-436d-9599-49dcf1a58ff5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Resource Files\vertex">
+      <UniqueIdentifier>{1d320a04-68b2-41ec-9da0-ca6cc8b6e3f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files\fragment">
+      <UniqueIdentifier>{2c801475-003a-496f-82b8-51fc12421f6b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="glad.c">
@@ -62,18 +68,43 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="camera.fs">
-      <Filter>Resource Files</Filter>
-    </None>
     <None Include="camera.vs">
-      <Filter>Resource Files</Filter>
+      <Filter>Resource Files\vertex</Filter>
     </None>
     <None Include="model_loading.vs">
-      <Filter>Resource Files</Filter>
+      <Filter>Resource Files\vertex</Filter>
+    </None>
+    <None Include="framebuffer_screen.vs">
+      <Filter>Resource Files\vertex</Filter>
+    </None>
+    <None Include="camera.fs">
+      <Filter>Resource Files\fragment</Filter>
     </None>
     <None Include="model_loading.fs">
-      <Filter>Resource Files</Filter>
+      <Filter>Resource Files\fragment</Filter>
     </None>
+    <None Include="framebuffer_screen.fs">
+      <Filter>Resource Files\fragment</Filter>
+    </None>
+    <None Include="bloom.fs">
+      <Filter>Resource Files\fragment</Filter>
+    </None>
+    <None Include="bloom.vs">
+      <Filter>Resource Files\vertex</Filter>
+    </None>
+    <None Include="blur.vs">
+      <Filter>Resource Files\vertex</Filter>
+    </None>
+    <None Include="bloom_final.vs">
+      <Filter>Resource Files\vertex</Filter>
+    </None>
+    <None Include="light_box.fs">
+      <Filter>Resource Files\fragment</Filter>
+    </None>
+    <None Include="bloom_final.fs">
+      <Filter>Resource Files\fragment</Filter>
+    </None>
+    <None Include="blur.fs" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="..\..\..\..\..\Downloads\container.jpg">
