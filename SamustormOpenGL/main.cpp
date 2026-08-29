@@ -20,7 +20,7 @@
 #include <string>
 #include <vector>
 
-void processInput(GLFWwindow* window, const ImGuiIO& io);
+void processInput(GLFWwindow* window, const ImGuiIO& io, float deltaTime);
 unsigned int loadTexture(const char* path, bool gammaCorrection);
 void renderQuad();
 void renderCube();
@@ -36,11 +36,7 @@ float lastY = (float)SCR_HEIGHT / 2.0;
 bool firstMouse = true;
 bool bloom = true;
 bool bloomKeyPressed = false;
-float exposure = 1.0f;
-
-// timing
-float deltaTime = 0.0f;
-float lastFrame = 0.0f;
+float exposure = 0.42f;
 
 int main()
 {
@@ -230,12 +226,7 @@ int main()
     ImGui::StyleColorsDark();
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 330");
-
-    // FPS counter
-    double prevTime = 0.0;
-    double crntTime = 0.0;
-    unsigned int counter = 0;
-
+     
     // UI variables
     bool wireframeEnabled = false;
     bool faceCullingEnabled = false;
@@ -246,27 +237,9 @@ int main()
 
     while (!win.shouldClose())
     {
-        // FPS
-        crntTime = glfwGetTime();
-        double timeDiff = crntTime - prevTime;
-        counter++;
+        win.countStats();
 
-        if (timeDiff >= 1.0 / 30.0)
-        {
-            std::string FPS = std::to_string((1.0 / timeDiff) * counter);
-            std::string ms = std::to_string((timeDiff / counter) * 1000);
-            std::string newTitle = "Samustorm OpenGL - " + FPS + "FPS / " + ms + "ms";
-            glfwSetWindowTitle(window, newTitle.c_str());
-            prevTime = crntTime;
-            counter = 0;
-        }
-
-        // per-frame time logic
-        float currentFrame = static_cast<float>(glfwGetTime());
-        deltaTime = currentFrame - lastFrame;
-        lastFrame = currentFrame;
-
-        processInput(window, io);
+        processInput(win.getNativeWindow(), io, win.getDeltaTime());
 
         int framebufferWidth, framebufferHeight;
         glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
@@ -522,7 +495,7 @@ int main()
     return 0;
 }
 
-void processInput(GLFWwindow* window, const ImGuiIO& io)
+void processInput(GLFWwindow* window, const ImGuiIO& io, float deltaTime)
 {
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
         glfwSetWindowShouldClose(window, true);

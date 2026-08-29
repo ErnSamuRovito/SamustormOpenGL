@@ -1,6 +1,11 @@
-#include "Window.h"
+#include "window.h"
 #include "imgui.h"
+
 #include <iostream>
+#include <algorithm>
+#include <array>
+#include <string>
+#include <vector>
 
 Camera Window::camera(glm::vec3(0.0f, 0.0f, 6.0f));
 static float lastX = 400.0f;
@@ -124,7 +129,34 @@ int Window::getHeight() const
     return m_height;
 }
 
+float Window::getDeltaTime()
+{
+    return deltaTime;
+}
+
 GLFWwindow* Window::getNativeWindow() const 
 { 
     return m_window; 
+}
+
+void Window::countStats()
+{
+    crntTime = glfwGetTime();
+    double timeDiff = crntTime - prevTime;
+    counter++;
+
+    if (timeDiff >= 1.0 / 30.0)
+    {
+        std::string FPS = std::to_string((1.0 / timeDiff) * counter);
+        std::string ms = std::to_string((timeDiff / counter) * 1000);
+        std::string newTitle = "Samustorm OpenGL - " + FPS + "FPS / " + ms + "ms";
+        glfwSetWindowTitle(m_window, newTitle.c_str());
+        prevTime = crntTime;
+        counter = 0;
+    }
+
+    // per-frame time logic
+    float currentFrame = static_cast<float>(glfwGetTime());
+    deltaTime = currentFrame - lastFrame;
+    lastFrame = currentFrame;
 }

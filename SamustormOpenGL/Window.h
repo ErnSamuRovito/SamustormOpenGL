@@ -1,4 +1,5 @@
 #pragma once
+
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include "camera.h"
@@ -13,6 +14,8 @@ public:
     void swapBuffers();
     void pollEvents();
     void setCamera(Camera camera);
+    void countStats();
+    float getDeltaTime();
     GLFWwindow* getNativeWindow() const;
 
     int getWidth() const;
@@ -24,6 +27,13 @@ private:
     GLFWwindow* m_window = nullptr;
     int m_width;
     int m_height;
+    // FPS counter
+    double prevTime = 0.0;
+    double crntTime = 0.0;
+    unsigned int counter = 0;
+    // timing
+    float deltaTime = 0.0f;
+    float lastFrame = 0.0f;
 
     static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
     static void mouse_callback(GLFWwindow* window, double xpos, double ypos);
