@@ -12,3 +12,5 @@ A basic 3D renderer developed in C++ and OpenGL for managing and displaying thre
 - [X] HDR
 - [X] Tone mapping
 - [ ] Anti-aliasing (FXAA/MSAA)
+
+and soon others...
