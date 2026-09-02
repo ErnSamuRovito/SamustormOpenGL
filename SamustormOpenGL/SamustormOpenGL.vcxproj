@@ -162,10 +162,9 @@
     <ClCompile Include="imgui\imgui_tables.cpp" />
     <ClCompile Include="imgui\imgui_widgets.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="mouse_picker.cpp" />
-    <ClCompile Include="raycast.cpp" />
     <ClCompile Include="shader_m.h" />
     <ClCompile Include="stb_iamge.cpp" />
+    <ClCompile Include="window.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="bloom.fs" />
@@ -199,8 +198,7 @@
     <ClInclude Include="imgui\imstb_truetype.h" />
     <ClInclude Include="mesh.h" />
     <ClInclude Include="model.h" />
-    <ClInclude Include="mouse_picker.h" />
-    <ClInclude Include="raycast.h" />
+    <ClInclude Include="window.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
