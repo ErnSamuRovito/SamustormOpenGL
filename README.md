@@ -4,7 +4,7 @@ A basic 3D renderer developed in C++ and OpenGL for managing and displaying thre
 
 # Concepts implemented
 
-- [ ] Physically Based Rendering
+- [X] Physically Based Rendering
 - [ ] Deferred Shading
 - [ ] Shadow mapping (better if Cascaded Shadow maps)
 - [ ] SSAO

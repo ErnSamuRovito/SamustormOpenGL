@@ -180,6 +180,8 @@
     <None Include="light_box.fs" />
     <None Include="model_loading.fs" />
     <None Include="model_loading.vs" />
+    <None Include="pbr.fs" />
+    <None Include="pbr.vs" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="..\..\..\..\..\Downloads\awesomeface.png" />

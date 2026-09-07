@@ -104,6 +104,12 @@
     <None Include="blur.fs">
       <Filter>Resource Files\fragment</Filter>
     </None>
+    <None Include="pbr.fs">
+      <Filter>Resource Files\fragment</Filter>
+    </None>
+    <None Include="pbr.vs">
+      <Filter>Resource Files\vertex</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Image Include="..\..\..\..\..\Downloads\container.jpg">
